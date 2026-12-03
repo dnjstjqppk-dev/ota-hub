@@ -52,7 +52,7 @@ const handleRequestReset = async () => {
       <label class="block"><span class="field-label">{{ $t('auth.email') }}</span><input v-model="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-line bg-surface px-3.5 py-3 text-sm text-ink placeholder:text-ink-subtle focus:border-primary focus:outline-none focus:shadow-focus" placeholder="name@example.com" /></label>
       <p v-if="errorMessage" class="flex items-start gap-2 rounded-xl bg-danger-soft px-3.5 py-2.5 text-sm font-medium text-danger" role="alert"><AppIcon name="close" :size="16" class="mt-0.5" />{{ errorMessage }}</p>
       <button type="submit" :disabled="isSubmitting" class="btn-primary w-full py-3 text-base">{{ isSubmitting ? $t('auth.requesting') : $t('auth.reqReset') }}</button>
-      <p class="text-center text-sm"><NuxtLink :to="$localePath('/login')" class="font-semibold text-primary hover:underline">{{ $t('auth.backToLogin') }}</NuxtLink></p>
+      <p class="text-center text-sm"><NuxtLink :to="$localePath('/login')" class="inline-block py-2 font-semibold text-primary hover:underline">{{ $t('auth.backToLogin') }}</NuxtLink></p>
     </form>
   </AuthCard>
 </template>

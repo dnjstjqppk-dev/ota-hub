@@ -114,6 +114,6 @@ const handleRegister = async () => {
       <button type="submit" :disabled="isSubmitting" class="btn-primary w-full py-3 text-base">{{ isSubmitting ? $t('auth.joining') : $t('auth.join') }}</button>
     </form>
     <SocialLoginButtons :redirect="redirectPath" />
-    <p class="mt-6 text-center text-sm text-ink-muted">{{ $t('auth.haveAccount') }} <NuxtLink :to="$localePath({ path: '/login', query: route.query.redirect ? { redirect: route.query.redirect } : {} })" class="font-semibold text-primary hover:underline">{{ $t('auth.login') }}</NuxtLink></p>
+    <p class="mt-6 text-center text-sm text-ink-muted">{{ $t('auth.haveAccount') }} <NuxtLink :to="$localePath({ path: '/login', query: route.query.redirect ? { redirect: route.query.redirect } : {} })" class="-my-2 inline-block py-2 font-semibold text-primary hover:underline">{{ $t('auth.login') }}</NuxtLink></p>
   </AuthCard>
 </template>

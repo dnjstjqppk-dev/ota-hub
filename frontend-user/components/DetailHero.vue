@@ -16,7 +16,7 @@ defineProps<{
 </script>
 
 <template>
-  <nav class="mb-3.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-subtle" :aria-label="$t('detail.breadcrumb')">
+  <nav class="crumbs mb-3.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-subtle" :aria-label="$t('detail.breadcrumb')">
     <template v-for="(c, i) in crumbs" :key="i">
       <AppIcon v-if="i" name="chevron-right" :size="12" />
       <NuxtLink v-if="c.to" :to="$localePath(c.to)" class="hover:text-primary">{{ c.label }}</NuxtLink>
