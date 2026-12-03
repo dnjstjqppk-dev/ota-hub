@@ -123,7 +123,7 @@ useHead(() => {
     <div class="mx-auto max-w-7xl px-4 lg:px-6">
       <div class="flex flex-wrap items-end justify-between gap-3 pb-3 pt-6">
         <div>
-          <nav class="mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><NuxtLink :to="$localePath('/transfers')" class="hover:text-ink">{{ $t('nav.transfers') }}</NuxtLink></nav>
+          <nav class="crumbs mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><NuxtLink :to="$localePath('/transfers')" class="hover:text-ink">{{ $t('nav.transfers') }}</NuxtLink></nav>
           <h1 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">{{ q.airport ? $t('transfers.list.h1city', { a: q.airport }) : $t('transfers.list.h1all') }} <span v-if="state === 'ready'" class="ml-1 text-base font-semibold text-ink-subtle tabular">{{ $t('hotels.list.count', { n: sorted.length }) }}</span></h1>
           <p v-if="q.date" class="mt-0.5 text-sm text-ink-muted">{{ $t('trains.search.phoneSummary', { date: fmtDay(q.date, true, locale), n: pax }) }}</p>
         </div>

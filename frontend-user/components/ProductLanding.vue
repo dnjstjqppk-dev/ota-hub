@@ -18,7 +18,7 @@ defineProps<{
     <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-primary-soft/60 via-canvas to-canvas">
       <div class="pointer-events-none absolute inset-0 opacity-30 dark:opacity-10" style="background-image: linear-gradient(to right, rgb(var(--gft-line)) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--gft-line)) 1px, transparent 1px); background-size: 64px 64px;" aria-hidden="true" />
       <div class="relative mx-auto max-w-7xl px-4 pb-8 pt-6 lg:px-6 lg:pb-10 lg:pt-10">
-        <nav class="mb-3 flex items-center gap-1.5 text-xs font-medium text-ink-subtle" :aria-label="$t('common.breadcrumb')">
+        <nav class="crumbs mb-3 flex items-center gap-1.5 text-xs font-medium text-ink-subtle" :aria-label="$t('common.breadcrumb')">
           <NuxtLink :to="$localePath('/')" class="hover:text-primary">{{ $t('common.home') }}</NuxtLink>
           <AppIcon name="chevron-right" :size="12" />
           <span class="font-semibold text-ink">{{ crumb }}</span>

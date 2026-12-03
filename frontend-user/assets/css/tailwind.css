@@ -120,6 +120,11 @@
   .btn-ghost {
     @apply inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-field px-3 py-2 text-sm font-semibold text-ink-muted transition hover:bg-surface-sunken hover:text-ink;
   }
+  /* Breadcrumb links are 16px-tall text; pad the hit area to 28px (WCAG 2.5.8)
+     and cancel it with a negative margin so the row does not grow. */
+  .crumbs a {
+    @apply -my-1.5 py-1.5;
+  }
   .btn-sm {
     @apply min-h-[36px] px-3 py-1.5 text-xs;
   }

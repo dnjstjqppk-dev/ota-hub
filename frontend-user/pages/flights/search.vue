@@ -233,7 +233,7 @@ useHead(() => {
       <!-- Heading -->
       <div class="flex flex-wrap items-end justify-between gap-3 pb-3 pt-6">
         <div>
-          <nav class="mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><NuxtLink :to="$localePath('/flights')" class="hover:text-ink">{{ $t('nav.flights') }}</NuxtLink></nav>
+          <nav class="crumbs mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><NuxtLink :to="$localePath('/flights')" class="hover:text-ink">{{ $t('nav.flights') }}</NuxtLink></nav>
           <p v-if="roundTrip" class="mb-1 text-xs font-bold uppercase tracking-wide text-primary">{{ step === 'return' ? $t('flights.search.stepReturn') : $t('flights.search.stepOut') }}</p>
           <h1 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">{{ heading }} <span v-if="state === 'ready' && q.origin" class="ml-1 text-base font-semibold text-ink-subtle tabular">{{ $t('flights.search.count', { n: filtered.length }) }}</span></h1>
         </div>

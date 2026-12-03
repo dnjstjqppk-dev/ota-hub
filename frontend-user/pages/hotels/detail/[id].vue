@@ -225,6 +225,7 @@ if (import.meta.server) {
   if (notFound.value) throw createError({ statusCode: 404, statusMessage: 'Product not found' })
   if (ratesState.value !== 'ok') throw createError({ statusCode: 503, statusMessage: 'Catalog temporarily unavailable' })
 }
+function retryRates() { ratesState.value = 'loading'; void loadLive() }
 watch(() => [stay.value.checkIn, stay.value.checkOut, stay.value.rooms], () => {
   if (import.meta.client && stay.value.checkIn && stay.value.checkOut) void loadLive()
 })
@@ -258,7 +259,7 @@ const backToList = computed(() => ({ path: '/hotels/list', query: { ...(hotel.va
 
   <div v-else-if="hotel" class="mx-auto max-w-7xl px-4 pb-28 pt-5 lg:px-6 lg:pb-16">
     <!-- Breadcrumb -->
-    <nav class="mb-3 flex flex-wrap items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')">
+    <nav class="crumbs mb-3 flex flex-wrap items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')">
       <NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" />
       <NuxtLink :to="$localePath(backToList)" class="hover:text-ink">{{ hotel.city ? $t('hotels.list.h1city', { city: hotel.city }) : $t('hotels.list.stay') }}</NuxtLink><AppIcon name="chevron-right" :size="12" />
       <span class="max-w-[16rem] truncate text-ink-muted">{{ hotel.name_ko || hotel.name }}</span>
@@ -347,8 +348,9 @@ const backToList = computed(() => ({ path: '/hotels/list', query: { ...(hotel.va
           </div>
 
           <p v-if="ratesState === 'loading'" class="rounded-2xl bg-surface-sunken p-4 text-sm text-ink-muted">{{ $t('hotels.detail.checkingRates') }}</p>
-          <div v-else-if="ratesState === 'unavailable'" class="rounded-2xl border border-warning/30 bg-warning-soft p-4 text-sm text-ink" role="alert">
-            {{ $t('hotels.detail.ratesDown') }}
+          <div v-else-if="ratesState === 'unavailable'" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning-soft p-4 text-sm text-ink" role="alert">
+            <span>{{ $t('hotels.detail.ratesDown') }}</span>
+            <button type="button" class="btn-secondary btn-sm min-h-11" @click="retryRates">{{ $t('common.retry') }}</button>
           </div>
           <p v-else-if="!hotel.rooms?.length" class="rounded-2xl bg-surface-sunken p-4 text-sm text-ink-muted">{{ $t('hotels.detail.noRooms') }}</p>
 

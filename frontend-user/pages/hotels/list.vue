@@ -248,7 +248,7 @@ const chip = (on: boolean) => [CHIP, on ? 'border-primary bg-primary-soft text-p
       <!-- Heading + sort -->
       <div class="flex flex-wrap items-end justify-between gap-3 pb-3 pt-6">
         <div>
-          <nav class="mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')">
+          <nav class="crumbs mb-1 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')">
             <NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><NuxtLink :to="$localePath('/hotels')" class="hover:text-ink">{{ $t('nav.hotels') }}</NuxtLink>
           </nav>
           <h1 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">

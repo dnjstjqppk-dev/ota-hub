@@ -85,7 +85,7 @@ useSeoPage({ site: `https://${useRuntimeConfig().public.brandDomain}`, path: '/t
   <div class="pb-24 lg:pb-16">
     <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-sapphire-50 to-canvas">
       <div class="mx-auto max-w-7xl px-4 pb-6 pt-8 lg:px-6 lg:pt-12">
-        <nav class="mb-2 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><span>{{ $t('nav.things-to-do') }}</span></nav>
+        <nav class="crumbs mb-2 flex items-center gap-1 text-xs text-ink-subtle" :aria-label="$t('common.breadcrumb')"><NuxtLink :to="$localePath('/')" class="hover:text-ink">{{ $t('common.home') }}</NuxtLink><AppIcon name="chevron-right" :size="12" /><span>{{ $t('nav.things-to-do') }}</span></nav>
         <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{{ $t('todo.heroTitle') }}</h1>
         <form class="mt-5 flex max-w-2xl gap-2" role="search" novalidate @submit.prevent="submit">
           <div class="field-box flex-1"><label for="td-q" class="field-label">{{ $t('todo.searchLabel') }}</label><SearchAutocomplete v-model="draft" input-id="td-q" domain="things-to-do" variant="bare" :placeholder="$t('todo.searchPh')" @enter="submit" /></div>

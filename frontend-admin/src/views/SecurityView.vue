@@ -6,8 +6,10 @@
  */
 import { ref } from 'vue'
 import { api, toast } from '../composables/session'
+import StatePanel from '../components/StatePanel.vue'
 
 const status = ref<{ enrolled: boolean; pending: boolean } | null>(null)
+const loadError = ref('')
 const loading = ref(true)
 const busy = ref(false)
 const secret = ref('')
@@ -17,12 +19,14 @@ const offCode = ref('')
 
 async function refresh() {
   loading.value = true
+  loadError.value = ''
   try {
     const r = await api('/admin/mfa/status')
     status.value = { enrolled: Boolean(r.enrolled), pending: Boolean(r.pending) }
-  } catch {
+  } catch (e) {
+    // Never fall through to the "not enrolled" panel: an enrolled admin would be invited to re-enroll.
     status.value = null
-    toast('보안 상태를 불러오지 못했어요.', 'danger')
+    loadError.value = (e as Error).message || '보안 상태를 불러오지 못했어요.'
   } finally {
     loading.value = false
   }
@@ -94,8 +98,8 @@ refresh()
 <template>
   <div class="space-y-4">
     <h1 class="text-lg font-black">내 보안</h1>
-    <p v-if="loading" class="text-sm text-ink-subtle">불러오는 중…</p>
-    <div v-else-if="status?.enrolled" class="card space-y-3 p-5">
+    <StatePanel v-if="loading || !status" :state="loading ? 'loading' : 'error'" :error="loadError" :rows="2" @retry="refresh" />
+    <div v-else-if="status.enrolled" class="card space-y-3 p-5">
       <p class="text-sm font-bold text-success">2단계 인증 사용 중</p>
       <p class="text-xs text-ink-subtle">로그인할 때마다 인증 앱 코드를 입력해야 해요.</p>
       <label for="mfa-off-code" class="label">끄려면 현재 인증 앱 코드를 입력하세요</label>

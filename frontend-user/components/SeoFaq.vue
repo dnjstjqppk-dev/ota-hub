@@ -47,7 +47,7 @@ useHead({ script: [jsonLdScript(faqLd(shown.value))] })
         <NuxtLink
           v-if="f.to"
           :to="localePath(f.to)"
-          class="-mt-2 mb-4 ml-4 inline-block text-xs font-semibold text-primary hover:underline"
+          class="-mt-2 mb-4 ml-4 inline-block py-1.5 text-xs font-semibold text-primary hover:underline"
         >
           {{ $t('seoFaq.more') }}
         </NuxtLink>
