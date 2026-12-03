@@ -79,7 +79,7 @@ test("llms briefs name the sitemap index, affiliate limits, and off-limits paths
 test("indexnow: payload shape, page urls, enqueue + pump lifecycle", async () => {
   const p = indexnowPayload(SITE, "k123", ["https://getfortrip.com/hotels", "https://getfortrip.com/hotels"]);
   assert.deepEqual(p, { host: "getfortrip.com", key: "k123", keyLocation: "https://getfortrip.com/api/v1/seo/indexnow/k123.txt", urlList: ["https://getfortrip.com/hotels"] });
-  assert.equal(productPageUrl(env(), "ACTIVITY", "A9"), `${SITE}/things-to-do/detail/A9`);
+  assert.equal(productPageUrl(env(), "ACTIVITY", "A9"), "https://kr.getfortrip.com/things-to-do/detail/A9?locale=ko-kr");
   assert.equal(productPageUrl(env(), "ESIM", "E1"), "");
   assert.equal(productPageUrl(env(), "HOTEL", "bad id"), "");
 
@@ -94,6 +94,14 @@ test("indexnow: payload shape, page urls, enqueue + pump lifecycle", async () =>
   assert.deepEqual(ok, { submitted: 1, failed: 0, skipped: false });
   const fail = await pumpIndexNow(env({ DB: db, INDEXNOW_KEY: "k" }), async () => ({ ok: false, status: 429 }));
   assert.deepEqual(fail, { submitted: 0, failed: 1, skipped: false });
+
+  // IndexNow rejects URLs off the payload host: legacy apex rows and kr rows go in separate batches.
+  const KR = "https://kr.getfortrip.com/hotels/detail/H2?locale=ko-kr";
+  const mixed = { ...fakeDb({ all: () => [{ url: `${SITE}/hotels/detail/H1`, attempts: 0 }, { url: KR, attempts: 0 }, { url: "bad", attempts: 0 }] }), batch: async () => [] };
+  const hosts: string[] = [];
+  const r = await pumpIndexNow(env({ DB: mixed, INDEXNOW_KEY: "k" }), async (pl) => (hosts.push(pl.host), assert.ok(pl.urlList.every((u) => new URL(u).host === pl.host)), { ok: true, status: 200 }));
+  assert.deepEqual(hosts.sort(), ["getfortrip.com", "kr.getfortrip.com"]);
+  assert.deepEqual(r, { submitted: 2, failed: 1, skipped: false });
 });
 
 test("indexnow key file: exact match 200 text/plain, mismatch or unset key 404", async () => {

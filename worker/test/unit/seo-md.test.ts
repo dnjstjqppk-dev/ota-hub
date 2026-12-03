@@ -32,7 +32,7 @@ test("seo md: full hotel sheet format", async () => {
     "- 판매 방식: 직판",
     "- 취소 규정: 24시간 전까지 무료 취소 / 72시간 전 100% 환불",
     "- 평점: 4.8 (리뷰 120건)",
-    "- 정규 URL: https://getfortrip.com/hotels/detail/H1",
+    "- 정규 URL: https://kr.getfortrip.com/hotels/detail/H1?locale=ko-kr",
     "- 최종 갱신: 2026-11-20T00:00:00Z",
     "",
   ].join("\n"));
@@ -73,5 +73,5 @@ test("seo md: affiliate and unbookable sales modes, activity domain", async () =
   const b3 = await r3.text();
   assert.match(b3, /- 상품명: 야경 투어/);
   assert.match(b3, /- 가격: 59,000원 \(KRW, 1인 기준, 추가 세금 없음\)/);
-  assert.match(b3, /- 정규 URL: https:\/\/getfortrip\.com\/things-to-do\/detail\/A9/);
+  assert.match(b3, /- 정규 URL: https:\/\/kr\.getfortrip\.com\/things-to-do\/detail\/A9\?locale=ko-kr/);
 });
