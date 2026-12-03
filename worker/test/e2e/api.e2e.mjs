@@ -188,6 +188,12 @@ test("auth: consent required, weak passwords rejected, wrong password 401", asyn
   assert.equal((await api("POST", "/api/v1/auth/register", { body: { email: `x_${rnd()}@local.test`, password: "short1", fullName: "X", agreeTerms: true, agreePrivacy: true } })).status, 400);
   assert.equal((await api("POST", "/api/v1/auth/login", { body: { email: A.email, password: "wrong-password-1" } })).status, 401);
   assert.equal((await api("GET", "/api/v1/auth/me", { token: "forged.token.value" })).status, 401);
+  // Storefront session restore: anonymous probe is a quiet 200, a real token still gets the profile.
+  const anon = await api("GET", "/api/v1/auth/me?probe=1");
+  assert.equal(anon.status, 200);
+  assert.equal(anon.data.authenticated, false);
+  assert.equal((await api("GET", "/api/v1/auth/me?probe=1", { token: "forged.token.value" })).data.authenticated, false);
+  assert.equal((await api("GET", "/api/v1/auth/me?probe=1", { token: A.token })).data.email, A.email);
 });
 
 test("auth: password reset never returns the token; token is single-use", async () => {

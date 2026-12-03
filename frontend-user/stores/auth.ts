@@ -26,6 +26,10 @@ const fromMe = (data: any): UserProfile => ({
   avatarUrl: data.avatarUrl || data.avatar_url
 })
 
+// app.vue, MyShell, ReviewsSection and checkout all await initAuth on one page
+// view; they share one in-flight /auth/me instead of each sending their own.
+let restoring: Promise<void> | null = null
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null as UserProfile | null,
@@ -39,8 +43,12 @@ export const useAuthStore = defineStore('auth', {
     // #35: session restore flows through the server's HttpOnly cookie jar —
     // no Authorization header is sent here. A cached profile paints first;
     // login state flips on only after the server confirms the cookie.
-    async initAuth() {
-      if (import.meta.server) return
+    initAuth(): Promise<void> {
+      if (import.meta.server) return Promise.resolve()
+      restoring ||= this.restoreSession().finally(() => { restoring = null })
+      return restoring
+    },
+    async restoreSession() {
       try {
         try { localStorage.removeItem('getfortrip_token') } catch {}
         const storedUser = localStorage.getItem('getfortrip_user')
@@ -50,7 +58,7 @@ export const useAuthStore = defineStore('auth', {
             if (parsed.email) this.user = { ...parsed, tripCoins: Number(parsed.tripCoins ?? 0) || 0 }
           } catch {}
         }
-        const res = await fetch(useApiUrl('/auth/me'), { credentials: 'include' })
+        const res = await fetch(useApiUrl('/auth/me?probe=1'), { credentials: 'include' })
         if (res.ok) {
           const data = await res.json()
           if (data && data.email) {

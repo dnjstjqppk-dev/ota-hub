@@ -154,7 +154,15 @@ export async function handleAuth(request: Request, env: Env, url: URL): Promise<
   if (path === "/api/v1/auth/me" && method === "GET") {
     // #128: a PARTNER token must never read a user profile — the role gate
     // (DB-verified) rejects it before the users lookup runs.
-    const a = await requireUser(request, env);
+    // ?probe=1 (storefront session restore): an anonymous visitor gets 200
+    // { authenticated: false } instead of a 401, so every page view does not
+    // log a failed request. Without the flag the 401 contract is unchanged.
+    const probe = new URL(request.url).searchParams.get("probe") === "1";
+    let a: Awaited<ReturnType<typeof requireUser>>;
+    try { a = await requireUser(request, env); } catch (e) {
+      if (probe && e instanceof HttpError && e.status === 401) return json({ authenticated: false });
+      throw e;
+    }
     const u = await env.DB.prepare("SELECT id, email, full_name, phone_number, role, tier, trip_coins, avatar_url, marketing_consent, password_hash FROM users WHERE id = ?").bind(a.id).first<any>();
     if (!u) throw new HttpError(401, "UNAUTHORIZED", "사용자 정보를 찾을 수 없습니다.");
     const ids = await env.DB.prepare("SELECT provider FROM user_identities WHERE user_id = ? ORDER BY created_at").bind(a.id).all<{ provider: string }>();
