@@ -32,8 +32,14 @@ function toggleTheme() {
   applyTheme()
 }
 
+// The host must be known on the server too: with '' the SSR label fell back to the
+// first 'en'/'zh' entry (English (Global), 繁體中文 (HK)) while the browser rendered the
+// subdomain's own label — a hydration mismatch on every uk./hk. page (2026-12-03 audit).
+let requestHost = ''
+if (import.meta.server) { try { requestHost = useRequestURL().hostname } catch {} }
+else if (typeof window !== 'undefined') requestHost = window.location.hostname
 const activeLocaleCtx = computed(() => {
-  const hostname = import.meta.client && typeof window !== 'undefined' ? window.location.hostname : ''
+  const hostname = requestHost
   return resolveLocale({
     hostname,
     searchParams: route.query as Record<string, unknown>,

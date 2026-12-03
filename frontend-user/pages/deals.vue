@@ -35,7 +35,9 @@ const boundText = (p: Promotion) => {
   if (Number(p.max_discount_krw || 0) > 0) parts.push(t('deals.maxOff', { v: num(p.max_discount_krw) }))
   return parts.join(' · ')
 }
-const fmtDate = (s: string) => new Date(s).toLocaleDateString(LOCALE_TAG[locale.value] || 'ko-KR')
+// valid_until is stored as the last second of a UTC day (…T23:59:59Z). Format it in UTC:
+// a local-zone format rendered 12/31 on the server and 1/1 in a KST browser (hydration mismatch).
+const fmtDate = (s: string) => new Date(s).toLocaleDateString(LOCALE_TAG[locale.value] || 'ko-KR', { timeZone: 'UTC' })
 
 const copyCouponCode = async (code: string) => {
   try {
