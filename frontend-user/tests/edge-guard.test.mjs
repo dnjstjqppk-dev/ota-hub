@@ -187,6 +187,23 @@ test('scanners and legacy prefixes are answered before Nuxt runs', async () => {
   assert.deepEqual(calls, [])
 })
 
+test('known crawlers on robots-disallowed pages get 403 before Nuxt; people and public pages pass', async () => {
+  const meta = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))'
+  const idx = 'Mozilla/5.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))'
+  const human = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'
+  const { calls, run } = harness(() => html())
+  for (const [path, ua] of [['/login?redirect=%2Fhotels', meta], ['/register', idx], ['/my/bookings', meta], ['/checkout', meta], ['/booking/abc', idx], ['/partner/x', meta]]) {
+    const r = await run(`https://uk.getfortrip.com${path}`, { headers: { 'user-agent': ua } })
+    assert.equal(r.status, 403, path)
+    assert.equal(r.headers.get('x-robots-tag'), 'noindex')
+  }
+  assert.deepEqual(calls, [])
+  for (const [path, ua] of [['/login', human], ['/hotels/detail/htl_1', meta], ['/loginx', meta], ['/myself', meta]]) {
+    const r = await run(`https://uk.getfortrip.com${path}`, { headers: { 'user-agent': ua } })
+    assert.notEqual(r.status, 403, path)
+  }
+})
+
 test('never cached: errors, private pages, foreign cookies, auth, POST', async () => {
   const cases = [
     ['https://kr.getfortrip.com/hotels', {}, () => new Response('x', { status: 500, headers: { 'content-type': 'text/html' } })],

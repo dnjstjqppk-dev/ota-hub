@@ -115,10 +115,22 @@ export function isBypassRedirectPath(pathname) {
 }
 
 /** Known search / AI crawlers: never Geo-IP redirect off www, and send apex bots to www (x-default). */
-const BOT_UA_RE = /googlebot|bingbot|yeti|daumoa|applebot|duckassistbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|perplexitybot|perplexity-user|amazonbot|meta-externalagent|google-extended|facebookexternalhit|twitterbot|slackbot|linkedinbot|kakaotalk-scrap|yandexbot|baiduspider/i
+const BOT_UA_RE = /googlebot|bingbot|yeti|daumoa|applebot|duckassistbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|perplexitybot|perplexity-user|amazonbot|meta-externalagent|meta-webindexer|google-extended|facebookexternalhit|twitterbot|slackbot|linkedinbot|kakaotalk-scrap|yandexbot|baiduspider/i
 
 export function isBotUserAgent(ua) {
   return BOT_UA_RE.test(String(ua || ''))
+}
+
+/**
+ * Page paths public/robots.txt disallows for every group (/api/ excluded: it is
+ * not a page). Known crawlers that request them anyway get a bare 403 before any
+ * Cache API op or SSR — on 2026-12-03/04 Meta's crawlers fetched /login ~660
+ * times in 3 h across the subdomains despite `Disallow: /login`.
+ */
+const ROBOTS_DISALLOWED_PAGE_RE = /^\/(?:(?:login|register|forgot-password|reset-password|checkout|my)(?:\/|$)|(?:booking|oauth|partner|admin)\/)/
+
+export function isRobotsDisallowedPage(pathname) {
+  return ROBOTS_DISALLOWED_PAGE_RE.test(pathname)
 }
 
 // Public pages whose HTML depends only on host + path + query/locale/curr
@@ -391,6 +403,14 @@ export function createEdgeFetch(target, version, cacheProvider = () => globalThi
       return new Response('Not Found', {
         status: 404,
         headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400' },
+      })
+    }
+
+    // 1b. Known crawler on a robots-disallowed page → 403 without invoking Nuxt.
+    if (isRobotsDisallowedPage(url.pathname) && isBotUserAgent(request.headers.get('user-agent'))) {
+      return new Response('Disallowed by robots.txt', {
+        status: 403,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
       })
     }
 
