@@ -114,7 +114,7 @@ const sourceLabel = (s: string) => ({ ai_answer: 'AI 답변', organic: '검색',
               <thead><tr><th>#</th><th>상품</th><th>카테고리</th><th class="text-right">예약</th><th class="text-right">결제액</th></tr></thead>
               <tbody>
                 <tr v-if="!d.topProducts.length"><td colspan="5" class="p-6 text-center text-ink-subtle">기간 내 결제된 예약이 없어요.</td></tr>
-                <tr v-for="(p, i) in d.topProducts" :key="`${p.domain}-${p.itemId}`">
+                <tr v-for="(p, i) in (d.topProducts as any[])" :key="`${p.domain}-${p.itemId}`">
                   <td class="tabular text-ink-subtle">{{ i + 1 }}</td>
                   <td class="max-w-[280px] truncate font-semibold">{{ p.title }}</td>
                   <td>{{ domainLabel(p.domain) }}</td>

@@ -25,7 +25,7 @@ const PICK_DOMAINS = ['HOTEL', 'ACTIVITY', 'CAR', 'TRANSFER', 'PACKAGE']
 const list = useResource(async () => (await api('/admin/marketing/slots')).slots || [], [] as any[])
 onMounted(list.reload)
 const tab = ref<'HERO' | 'STRIP' | 'POPUP' | 'HOME_PICK'>('HERO')
-const rows = computed(() => list.data.value.filter((s: any) => s.placement === tab.value))
+const rows = computed<any[]>(() => list.data.value.filter((s: any) => s.placement === tab.value))
 const nowIso = () => new Date().toISOString()
 function liveState(s: any): { tone: 'success' | 'warning' | 'neutral'; label: string } {
   if (!s.is_active) return { tone: 'neutral', label: '비활성' }
