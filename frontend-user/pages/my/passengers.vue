@@ -76,10 +76,10 @@ const FIELD = 'w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 tex
       <form v-else class="card space-y-3 p-5" novalidate @submit.prevent="save">
         <h2 class="font-bold text-ink">{{ $t('my.paxAdd') }}</h2>
         <div class="grid gap-3 sm:grid-cols-3">
-          <label><span class="field-label">{{ $t('my.paxNameKo') }}</span><input v-model="f.nameKo" :class="FIELD" :placeholder="$t('my.paxNameKoPh')" /></label>
-          <label><span class="field-label">{{ $t('my.paxLastEn') }}</span><input v-model="f.lastNameEn" :class="[FIELD, 'uppercase']" placeholder="HONG" /></label>
-          <label><span class="field-label">{{ $t('my.paxFirstEn') }}</span><input v-model="f.firstNameEn" :class="[FIELD, 'uppercase']" placeholder="GILDONG" /></label>
-          <label><span class="field-label">{{ $t('my.paxBirth') }}</span><input v-model="f.birthDate" type="date" :class="FIELD" /></label>
+          <label><span class="field-label">{{ $t('my.paxNameKo') }}</span><input v-model="f.nameKo" autocomplete="name" :class="FIELD" :placeholder="$t('my.paxNameKoPh')" /></label>
+          <label><span class="field-label">{{ $t('my.paxLastEn') }}</span><input v-model="f.lastNameEn" autocomplete="family-name" :class="[FIELD, 'uppercase']" placeholder="HONG" /></label>
+          <label><span class="field-label">{{ $t('my.paxFirstEn') }}</span><input v-model="f.firstNameEn" autocomplete="given-name" :class="[FIELD, 'uppercase']" placeholder="GILDONG" /></label>
+          <label><span class="field-label">{{ $t('my.paxBirth') }}</span><input v-model="f.birthDate" type="date" autocomplete="bday" :class="FIELD" /></label>
           <label><span class="field-label">{{ $t('my.paxGender') }}</span><select v-model="f.gender" :class="FIELD"><option value="MALE">{{ $t('my.paxMale') }}</option><option value="FEMALE">{{ $t('my.paxFemale') }}</option></select></label>
           <label><span class="field-label">{{ $t('my.paxNationCode') }}</span><input v-model="f.nationality" maxlength="3" :class="[FIELD, 'uppercase']" /></label>
           <label><span class="field-label">{{ $t('my.paxPassportOpt') }}</span><input v-model="f.passportNumber" autocomplete="off" :class="[FIELD, 'uppercase']" /></label>

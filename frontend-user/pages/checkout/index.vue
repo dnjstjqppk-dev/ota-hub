@@ -519,7 +519,7 @@ onBeforeUnmount(() => { clearInterval(timer); unmountStripeCard() })
               <label><span class="field-label">{{ $t('checkout.lastEn') }}</span><input v-model="t.lastNameEn" :disabled="step === 'payment'" :placeholder="$t('checkout.lastEnPh')" autocomplete="family-name" :class="[FIELD, 'uppercase']" :data-testid="`t${i}-last`" /></label>
               <label><span class="field-label">{{ $t('checkout.firstEn') }}</span><input v-model="t.firstNameEn" :disabled="step === 'payment'" :placeholder="$t('checkout.firstEnPh')" autocomplete="given-name" :class="[FIELD, 'uppercase']" :data-testid="`t${i}-first`" /></label>
               <template v-if="isFlight">
-                <label><span class="field-label">{{ $t('my.paxBirth') }}</span><input v-model="t.birthDate" :disabled="step === 'payment'" type="date" :class="FIELD" /></label>
+                <label><span class="field-label">{{ $t('my.paxBirth') }}</span><input v-model="t.birthDate" :disabled="step === 'payment'" type="date" autocomplete="bday" :class="FIELD" /></label>
                 <label><span class="field-label">{{ $t('my.paxNationCode') }}</span><input v-model="t.nationality" :disabled="step === 'payment'" maxlength="3" :class="[FIELD, 'uppercase']" /></label>
                 <label><span class="field-label">{{ $t('my.paxPassport') }}</span><input v-model="t.passportNumber" :disabled="step === 'payment'" autocomplete="off" :class="[FIELD, 'uppercase']" /></label>
                 <label><span class="field-label">{{ $t('my.paxExpiry') }}</span><input v-model="t.passportExpiry" :disabled="step === 'payment'" type="date" :class="FIELD" /></label>

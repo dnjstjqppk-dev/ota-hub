@@ -402,9 +402,9 @@ onBeforeUnmount(() => clearTimeout(pollTimer))
           <p class="font-semibold text-ink">{{ $t('booking.detail.chgPreviewLine', { v: fmtMoney(chgPreview.newTotalMinor), fee: fmtMoney(chgPreview.cancelFeeMinor), refund: fmtMoney(chgPreview.refundDueMinor) }) }}</p>
           <p v-if="!chgPreview.executable" class="mt-1 text-xs text-ink-subtle">{{ $t('booking.detail.chgNeedApproval') }}</p>
           <div v-else class="mt-3 space-y-2">
-            <input v-model="chgContact.name" :placeholder="$t('booking.detail.chgPhName')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
-            <input v-model="chgContact.email" :placeholder="$t('auth.email')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
-            <input v-model="chgContact.phone" :placeholder="$t('booking.detail.chgPhPhone')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
+            <input v-model="chgContact.name" autocomplete="name" :placeholder="$t('booking.detail.chgPhName')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
+            <input v-model="chgContact.email" type="email" autocomplete="email" :placeholder="$t('auth.email')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
+            <input v-model="chgContact.phone" type="tel" autocomplete="tel" :placeholder="$t('booking.detail.chgPhPhone')" class="w-full rounded-xl border border-line bg-surface px-3 py-2.5" />
             <label class="flex items-center gap-2 text-xs"><input v-model="chgAgree.refund" type="checkbox" /> {{ $t('booking.detail.chgAgreeRefund') }}</label>
             <label class="flex items-center gap-2 text-xs"><input v-model="chgAgree.privacy" type="checkbox" /> {{ $t('booking.detail.chgAgreePrivacy') }}</label>
             <label class="flex items-center gap-2 text-xs"><input v-model="chgAgree.thirdParty" type="checkbox" /> {{ $t('booking.detail.chgAgreeThird') }}</label>
