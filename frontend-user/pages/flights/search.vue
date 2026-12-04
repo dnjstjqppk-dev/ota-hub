@@ -257,7 +257,7 @@ useHead(() => {
         <button type="button" class="text-sm font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickOut') }}</button>
       </div>
       <p v-else-if="step === 'return' && state === 'ready' && !chosenOut" class="card mb-4 p-4 text-sm text-ink" role="alert">
-        {{ $t('flights.search.outLost') }} <button type="button" class="font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickFromOut') }}</button>
+        {{ $t('flights.search.outLost') }} <button type="button" class="tap-inline font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickFromOut') }}</button>
       </p>
 
       <!-- Date strip -->

@@ -116,7 +116,7 @@ useSeoPage({ site: `https://${useRuntimeConfig().public.brandDomain}`, path: '/i
       </div>
       <div v-else-if="state === 'error'" class="card p-6 text-center text-sm">
         <span class="text-ink-muted">{{ $t('insurance.loadFail') }}</span>
-        <button type="button" class="ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
+        <button type="button" class="tap-inline ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
       </div>
       <p v-else-if="!plans.length" class="card p-8 text-center text-sm text-ink-muted">{{ $t('insurance.empty') }}</p>
       <ul v-else class="grid gap-4 md:grid-cols-3" :aria-busy="state === 'loading'">

@@ -126,6 +126,12 @@
   .crumbs a {
     @apply -mx-2 -my-1.5 px-2 py-1.5;
   }
+  /* Inline text actions (error-row retries, recovery links) are 16–20px tall;
+     pad the hit area to 28px+ (WCAG 2.5.8) with compensating negative margins
+     so the row does not move. Same technique as .crumbs. */
+  .tap-inline {
+    @apply -mx-2 -my-1.5 inline-block px-2 py-1.5;
+  }
   .btn-sm {
     @apply min-h-[36px] px-3 py-1.5 text-xs;
   }

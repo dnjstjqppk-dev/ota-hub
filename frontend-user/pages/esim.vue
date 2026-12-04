@@ -134,7 +134,7 @@ useSeoPage({ site: `https://${useRuntimeConfig().public.brandDomain}`, path: '/e
       </div>
       <div v-else-if="state === 'error'" class="card p-6 text-center text-sm">
         <span class="text-ink-muted">{{ $t('esim.loadFail') }}</span>
-        <button type="button" class="ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
+        <button type="button" class="tap-inline ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
       </div>
       <div v-else-if="!shown.length" class="card p-8 text-center">
         <p class="font-semibold text-ink">{{ $t('esim.empty', { name: picked?.name }) }}</p>

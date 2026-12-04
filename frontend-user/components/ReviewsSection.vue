@@ -193,7 +193,7 @@ onMounted(async () => {
       <div v-for="i in 3" :key="i" class="space-y-2"><div class="h-3 w-40 animate-pulse rounded bg-line" /><div class="h-3 w-full animate-pulse rounded bg-line" /><div class="h-3 w-2/3 animate-pulse rounded bg-line" /></div>
     </div>
     <div v-else-if="loadError" class="rounded-2xl border border-line p-5 text-center text-sm text-ink-muted">
-      {{ t('reviews.loadFailed') }} <button type="button" class="ml-1 font-semibold text-primary underline" @click="loadReviews">{{ t('common.retry') }}</button>
+      {{ t('reviews.loadFailed') }} <button type="button" class="tap-inline ml-1 font-semibold text-primary underline" @click="loadReviews">{{ t('common.retry') }}</button>
     </div>
     <div v-else-if="!reviews.length" class="rounded-2xl border border-dashed border-line p-8 text-center">
       <AppIcon name="star" :size="28" class="mx-auto text-ink-subtle" />

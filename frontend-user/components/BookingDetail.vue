@@ -113,6 +113,8 @@ async function load() {
   loadChanges()
 }
 
+function retry() { error.value = ''; loading.value = true; polls = 0; void load() }
+
 function schedulePoll() {
   clearTimeout(pollTimer)
   const s = booking.value?.status
@@ -272,7 +274,10 @@ onBeforeUnmount(() => clearTimeout(pollTimer))
 
     <div v-else-if="error" class="rounded-2xl border border-line bg-surface p-8 text-center" role="alert" data-testid="booking-error">
       <p class="text-sm font-semibold text-ink">{{ error }}</p>
-      <NuxtLink :to="$localePath('/my/bookings')" class="mt-4 inline-block rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-ink-inverse">{{ $t('booking.myList') }}</NuxtLink>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" class="rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-ink-inverse" @click="retry">{{ $t('common.retry') }}</button>
+        <NuxtLink :to="$localePath('/my/bookings')" class="rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink">{{ $t('booking.myList') }}</NuxtLink>
+      </div>
     </div>
 
     <div v-else-if="booking" class="space-y-4" data-testid="booking-detail">

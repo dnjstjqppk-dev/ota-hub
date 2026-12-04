@@ -72,7 +72,7 @@ const hasImages = computed(() => !['flights', 'trains'].includes(props.kind))
     </div>
     <div v-else-if="state === 'error'" class="card p-6 text-center text-sm">
       <span class="text-ink-muted">{{ t('landing.railError') }}</span>
-      <button type="button" class="ml-2 font-semibold text-primary" @click="load">{{ t('common.retry') }}</button>
+      <button type="button" class="tap-inline ml-2 font-semibold text-primary" @click="load">{{ t('common.retry') }}</button>
     </div>
     <ul v-else class="rail -mx-4 flex gap-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
       <li v-for="c in shown" :key="c.key" class="w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none">

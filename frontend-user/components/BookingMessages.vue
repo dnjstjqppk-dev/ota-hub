@@ -62,7 +62,7 @@ onMounted(load)
     </button>
     <div v-if="open" class="border-t border-line px-5 pb-5 pt-4">
       <p v-if="loading" class="text-ink-subtle">{{ $t('common.loading') }}</p>
-      <p v-else-if="failed" class="text-ink-muted">{{ $t('messages.loadFail') }} <button type="button" class="font-semibold text-primary underline" @click="load">{{ $t('common.retry') }}</button></p>
+      <p v-else-if="failed" class="text-ink-muted">{{ $t('messages.loadFail') }} <button type="button" class="tap-inline font-semibold text-primary underline" @click="load">{{ $t('common.retry') }}</button></p>
       <template v-else>
         <ol v-if="thread.messages.length" ref="list" class="sheet-scroll max-h-80 space-y-3 overflow-y-auto overscroll-contain pr-1" :aria-label="$t('messages.list')">
           <li v-for="m in thread.messages" :key="m.id" class="flex" :class="m.mine ? 'justify-end' : 'justify-start'">

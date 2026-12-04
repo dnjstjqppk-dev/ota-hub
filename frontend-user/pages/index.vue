@@ -293,7 +293,7 @@ const PROMISES = computed(() => [
       </div>
       <div v-else-if="activityState === 'error'" class="rounded-card border border-dashed border-line-strong bg-surface p-6 text-center text-sm">
         <span class="text-ink-muted">{{ $t('home.actFail') }}</span>
-        <button type="button" class="ml-2 font-bold text-primary" @click="loadActivities">{{ $t('common.retry') }}</button>
+        <button type="button" class="tap-inline ml-2 font-bold text-primary" @click="loadActivities">{{ $t('common.retry') }}</button>
       </div>
       <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <NuxtLink v-for="a in activities" :key="a.id" :to="$localePath(`/things-to-do/detail/${a.id}`)" class="card group flex gap-3.5 p-3.5 hover:border-primary/45 sm:transition-all sm:hover:-translate-y-0.5 sm:hover:shadow-pop">

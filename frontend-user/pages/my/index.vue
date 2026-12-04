@@ -37,7 +37,7 @@ async function load() {
   <MyShell :title="$t('my.greeting', { name: auth.user?.fullName || $t('my.member') })" :subtitle="$t('my.overviewSub')" @ready="load">
     <div v-if="state === 'error'" class="card p-6 text-center text-sm" role="alert">
       <span class="text-ink-muted">{{ $t('my.loadFail') }}</span>
-      <button type="button" class="ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
+      <button type="button" class="tap-inline ml-2 font-semibold text-primary" @click="load">{{ $t('common.retry') }}</button>
     </div>
     <template v-else>
       <div class="grid gap-3 sm:grid-cols-3">

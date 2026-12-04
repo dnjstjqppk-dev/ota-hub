@@ -69,7 +69,7 @@ async function handoff() {
     </button>
     <div v-if="open" class="mt-2 space-y-3" data-testid="inquiry-thread">
       <p v-if="loading" class="text-xs text-ink-subtle">{{ $t('common.loading') }}</p>
-      <p v-else-if="failed" class="text-xs text-ink-muted">{{ $t('inquiry.loadFail') }} <button type="button" class="font-semibold text-primary underline" @click="load">{{ $t('common.retry') }}</button></p>
+      <p v-else-if="failed" class="text-xs text-ink-muted">{{ $t('inquiry.loadFail') }} <button type="button" class="tap-inline font-semibold text-primary underline" @click="load">{{ $t('common.retry') }}</button></p>
       <template v-else-if="ticket">
         <ol v-if="ticket.messages.length" class="space-y-2">
           <li v-for="m in ticket.messages" :key="m.id" class="rounded-xl px-3.5 py-2.5 text-xs leading-relaxed" :class="m.authorType === 'ADMIN' ? 'border border-primary/20 bg-primary-soft/60 text-ink' : 'ml-6 bg-surface-sunken text-ink'">
