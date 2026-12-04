@@ -79,6 +79,6 @@ const handleLogin = async () => {
     </form>
     <SocialLoginButtons :redirect="redirectPath" />
     <p class="mt-6 text-center text-sm text-ink-muted">{{ $t('auth.noAccount') }} <NuxtLink :to="$localePath({ path: '/register', query: route.query.redirect ? { redirect: route.query.redirect } : {} })" class="-my-2 inline-block py-2 font-semibold text-primary hover:underline">{{ $t('auth.register') }}</NuxtLink></p>
-    <p class="mt-6 border-t border-line pt-5 text-center text-xs text-ink-subtle">{{ $t('auth.partnerPrefix') }} <a :href="BRAND.partnerConsoleUrl" class="font-semibold text-ink-muted hover:text-primary">{{ $t('auth.partnerConsole') }}</a>{{ $t('auth.partnerSuffix') }}</p>
+    <p class="mt-6 border-t border-line pt-5 text-center text-xs text-ink-subtle">{{ $t('auth.partnerPrefix') }} <a :href="BRAND.partnerConsoleUrl" class="-my-2 inline-block py-2 font-semibold text-ink-muted hover:text-primary">{{ $t('auth.partnerConsole') }}</a>{{ $t('auth.partnerSuffix') }}</p>
   </AuthCard>
 </template>
