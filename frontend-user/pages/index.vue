@@ -171,7 +171,7 @@ const PROMISES = computed(() => [
     <section v-if="recent.items.value.length" class="mx-auto mt-10 max-w-7xl px-4 lg:px-6" aria-labelledby="h-recent">
       <div class="mb-4 flex items-center justify-between gap-3">
         <h2 id="h-recent" class="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">{{ $t('home.recentlyViewed') }}</h2>
-        <button type="button" class="text-xs font-semibold text-ink-subtle hover:text-ink" @click="recent.clear()">{{ $t('home.clearRecent') }}</button>
+        <button type="button" class="tap-inline text-xs font-semibold text-ink-subtle hover:text-ink" @click="recent.clear()">{{ $t('home.clearRecent') }}</button>
       </div>
       <div class="rail -mx-4 flex gap-3.5 px-4 pb-2 sm:mx-0 sm:px-0">
         <NuxtLink

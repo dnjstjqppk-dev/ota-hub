@@ -403,11 +403,11 @@ const chip = (on: boolean) => [CHIP, on ? 'border-primary bg-primary-soft text-p
         <span class="shrink-0 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">{{ comparedHotels.length }}/3</span>
         <span v-for="ch in comparedHotels" :key="ch.id" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface-sunken px-2.5 py-1 text-xs font-semibold text-ink">
           <span class="max-w-[120px] truncate">{{ hotelDisplayName(ch) }}</span>
-          <button type="button" :aria-label="$t('common.close')" @click="toggleCompare(ch.id)"><AppIcon name="close" :size="12" /></button>
+          <button type="button" class="-m-1 flex h-6 w-6 items-center justify-center rounded-full" :aria-label="$t('common.close')" @click="toggleCompare(ch.id)"><AppIcon name="close" :size="12" /></button>
         </span>
       </div>
       <div class="flex shrink-0 items-center gap-2">
-        <button type="button" class="text-xs font-semibold text-ink-muted hover:text-ink" @click="compareIds = []">{{ $t('hotels.list.reset') }}</button>
+        <button type="button" class="tap-inline text-xs font-semibold text-ink-muted hover:text-ink" @click="compareIds = []">{{ $t('hotels.list.reset') }}</button>
         <button type="button" :disabled="comparedHotels.length < 2" class="btn-primary !px-4 !py-2 !text-xs" @click="compareOpen = true">{{ $t('hotels.list.compareNow') }}</button>
       </div>
     </div>

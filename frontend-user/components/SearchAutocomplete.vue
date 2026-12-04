@@ -397,7 +397,7 @@ const statusText = computed(() => {
         <template v-if="!query">
           <li v-if="recent.length" role="presentation" class="flex items-center justify-between px-4 pb-1 pt-2">
             <span class="text-2xs font-semibold uppercase tracking-wide text-ink-subtle">{{ t('search.suggest.recent') }}</span>
-            <button type="button" class="text-2xs font-medium text-ink-subtle hover:text-danger" @pointerdown.prevent @click="clearRecent">{{ t('search.suggest.clearAll') }}</button>
+            <button type="button" class="tap-inline text-2xs font-medium text-ink-subtle hover:text-danger" @pointerdown.prevent @click="clearRecent">{{ t('search.suggest.clearAll') }}</button>
           </li>
         </template>
 

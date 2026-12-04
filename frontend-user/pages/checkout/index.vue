@@ -472,7 +472,7 @@ onBeforeUnmount(() => { clearInterval(timer); unmountStripeCard() })
             <div class="rounded-2xl border border-line bg-surface-sunken p-3.5 sm:col-span-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold text-ink-subtle">{{ $t('checkout.coinUse', { n: $n(coinBalance) }) }}</span>
-                <button v-if="coinBalance > 0 && !quote" type="button" class="text-xs font-bold text-primary" @click="useCoins = coinBalance">{{ $t('checkout.coinMax') }}</button>
+                <button v-if="coinBalance > 0 && !quote" type="button" class="tap-inline text-xs font-bold text-primary" @click="useCoins = coinBalance">{{ $t('checkout.coinMax') }}</button>
               </div>
               <input v-model.number="useCoins" type="number" min="0" :max="coinBalance" step="100" :disabled="!!quote || coinBalance <= 0" :class="[FIELD, 'mt-2']" placeholder="0" data-testid="coin-amount" />
               <p class="mt-1.5 text-xs text-ink-subtle">{{ $t('checkout.coinNote') }}</p>

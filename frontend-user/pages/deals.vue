@@ -110,7 +110,7 @@ if (state.value === 'error' && import.meta.server) throw createError({ statusCod
 
     <div v-if="claimNotice" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-ink" role="alert">
       <span>{{ claimNotice }}</span>
-      <NuxtLink :to="$localePath('/login?redirect=/deals')" class="font-bold text-primary hover:underline">{{ $t('nav.login') }}</NuxtLink>
+      <NuxtLink :to="$localePath('/login?redirect=/deals')" class="tap-inline font-bold text-primary hover:underline">{{ $t('nav.login') }}</NuxtLink>
     </div>
 
     <ResultsState

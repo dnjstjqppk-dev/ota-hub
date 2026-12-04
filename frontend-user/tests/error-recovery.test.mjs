@@ -44,6 +44,38 @@ test('flight out-lost recovery link meets the touch target', () => {
   assert.ok(line.includes('tap-inline'), 'repick link meets the touch target')
 })
 
+test('remaining standalone inline actions meet the touch target', () => {
+  const tapInline = [
+    ['pages/hotels/list.vue', 'compareIds = []'],
+    ['components/SearchAutocomplete.vue', 'clearRecent'],
+    ['pages/checkout/index.vue', 'useCoins = coinBalance'],
+    ['pages/index.vue', 'recent.clear()'],
+    ['pages/flights/search.vue', 'repickOut'],
+    ['pages/hotels/detail/[id].vue', 'stay.rooms = roomsNeeded(room)'],
+    ['components/BookingDetail.vue', 'copyText(it.artefacts.lpa)'],
+    ['pages/my/index.vue', 'my.checkIt'],
+    ['pages/my/index.vue', 'my.allBookings'],
+    ['pages/deals.vue', 'redirect=/deals'],
+  ]
+  for (const [file, marker] of tapInline) {
+    const src = read(file)
+    const line = src.split('\n').find((l) => l.includes(marker) && (l.includes('<button') || l.includes('<NuxtLink')))
+    assert.ok(line, `${file} :: ${marker} exists`)
+    assert.ok(line.includes('tap-inline'), `${file} :: ${marker} meets the touch target`)
+  }
+})
+
+test('compare chip remove and logout meet the target without moving layout', () => {
+  const list = read('pages/hotels/list.vue')
+  const chipX = list.split('\n').find((l) => l.includes('toggleCompare(ch.id)'))
+  assert.ok(chipX && chipX.includes('h-6 w-6'), 'chip remove is a 24px hit box')
+  assert.ok(chipX.includes('-m-1'), 'chip remove compensates its padding')
+  const profile = read('pages/my/profile.vue')
+  const logout = profile.split('\n').find((l) => l.includes('@click="logout"'))
+  assert.ok(logout && logout.includes('py-1'), 'logout is padded to 28px')
+  assert.ok(logout.includes('mt-6') && !logout.includes('my-6'), 'logout keeps its top margin')
+})
+
 test('booking detail error panel offers retry, not just a way out', () => {
   const src = read('components/BookingDetail.vue')
   const panel = src.slice(src.indexOf('data-testid="booking-error"'), src.indexOf('data-testid="booking-detail"'))

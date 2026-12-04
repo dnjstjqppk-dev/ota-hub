@@ -254,7 +254,7 @@ useHead(() => {
             <p class="text-ink-muted tabular">{{ chosenOut.departure_time }} {{ chosenOut.departure_airport }} → {{ chosenOut.arrival_time }} {{ chosenOut.arrival_airport }} · {{ currency.formatKRW(chosenOut.base_price_krw) }}</p>
           </div>
         </div>
-        <button type="button" class="text-sm font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickOut') }}</button>
+        <button type="button" class="tap-inline text-sm font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickOut') }}</button>
       </div>
       <p v-else-if="step === 'return' && state === 'ready' && !chosenOut" class="card mb-4 p-4 text-sm text-ink" role="alert">
         {{ $t('flights.search.outLost') }} <button type="button" class="tap-inline font-semibold text-primary hover:underline" @click="patch({ out: '' })">{{ $t('flights.search.repickFromOut') }}</button>

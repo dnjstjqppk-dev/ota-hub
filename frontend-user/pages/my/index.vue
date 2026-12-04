@@ -57,13 +57,13 @@ async function load() {
 
       <div v-if="awaiting.length" class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-ink" role="status">
         <span>{{ $t('my.awaitingMsg', { n: awaiting.length }) }}</span>
-        <NuxtLink :to="$localePath(`/my/bookings/${awaiting[0].id}`)" class="font-semibold text-primary hover:underline">{{ $t('my.checkIt') }}</NuxtLink>
+        <NuxtLink :to="$localePath(`/my/bookings/${awaiting[0].id}`)" class="tap-inline font-semibold text-primary hover:underline">{{ $t('my.checkIt') }}</NuxtLink>
       </div>
 
       <section class="mt-8" aria-labelledby="h-up">
         <div class="mb-3 flex items-end justify-between">
           <h2 id="h-up" class="text-lg font-bold text-ink">{{ $t('my.upcomingTrips') }}</h2>
-          <NuxtLink :to="$localePath('/my/bookings')" class="text-sm font-semibold text-primary hover:underline">{{ $t('my.allBookings') }}</NuxtLink>
+          <NuxtLink :to="$localePath('/my/bookings')" class="tap-inline text-sm font-semibold text-primary hover:underline">{{ $t('my.allBookings') }}</NuxtLink>
         </div>
         <div v-if="state === 'loading'" class="space-y-3"><div v-for="n in 2" :key="n" class="h-20 animate-pulse rounded-card bg-surface-sunken" /></div>
         <div v-else-if="!upcoming.length" class="card px-6 py-10 text-center">

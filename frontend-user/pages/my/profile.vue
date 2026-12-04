@@ -102,7 +102,7 @@ const FIELD = 'w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 tex
       <p v-if="pwMsg" :class="['rounded-xl px-4 py-2.5 text-sm font-medium', pwMsg.ok ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger']" :role="pwMsg.ok ? 'status' : 'alert'">{{ pwMsg.text }}</p>
       <button type="submit" class="btn-primary" :disabled="pwBusy" data-testid="pw-submit">{{ pwBusy ? $t('auth.changing') : $t('auth.changePw') }}</button>
     </form>
-    <button type="button" class="mt-6 flex items-center gap-2 text-sm font-semibold text-ink-muted hover:text-danger" @click="logout"><AppIcon name="logout" :size="18" />{{ $t('my.logout') }}</button>
+    <button type="button" class="mt-6 flex items-center gap-2 py-1 text-sm font-semibold text-ink-muted hover:text-danger" @click="logout"><AppIcon name="logout" :size="18" />{{ $t('my.logout') }}</button>
     <details class="card mt-6 max-w-xl border-danger/30 p-5 sm:p-6">
       <summary class="cursor-pointer text-sm font-bold text-danger">{{ $t('my.withdrawTitle') }}</summary>
       <div class="mt-3 space-y-3 text-sm text-ink">

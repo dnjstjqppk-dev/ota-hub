@@ -365,7 +365,7 @@ const backToList = computed(() => ({ path: '/hotels/list', query: { ...(hotel.va
                 </ul>
                 <p v-if="!roomFits(room)" class="mt-3 flex items-center gap-1.5 rounded-xl bg-warning-soft px-3 py-2 text-sm text-ink">
                   <AppIcon name="users" :size="16" class="text-warning" />{{ $t('hotels.detail.needRooms', { g: guests, n: roomsNeeded(room) }) }}
-                  <button type="button" class="ml-auto shrink-0 font-semibold text-primary hover:underline" :disabled="roomsNeeded(room) > Math.min(5, stay.adults)" @click="stay.rooms = roomsNeeded(room)">{{ $t('hotels.detail.setRooms', { n: roomsNeeded(room) }) }}</button>
+                  <button type="button" class="tap-inline ml-auto shrink-0 font-semibold text-primary hover:underline" :disabled="roomsNeeded(room) > Math.min(5, stay.adults)" @click="stay.rooms = roomsNeeded(room)">{{ $t('hotels.detail.setRooms', { n: roomsNeeded(room) }) }}</button>
                 </p>
               </div>
               <ul class="divide-y divide-line">

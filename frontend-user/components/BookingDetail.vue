@@ -320,7 +320,7 @@ onBeforeUnmount(() => clearTimeout(pollTimer))
             <template v-if="it.artefacts">
               <dt class="text-ink-subtle">{{ $t('booking.detail.artefacts') }}</dt>
               <dd class="space-y-1" data-testid="wholesale-artefacts">
-                <p v-if="it.artefacts.lpa">{{ $t('booking.detail.lpa') }}: <span class="font-mono font-bold">{{ it.artefacts.lpa }}</span> <button type="button" class="ml-1 rounded border border-line px-1.5 py-0.5 text-xs" @click="copyText(it.artefacts.lpa)">{{ copied === it.artefacts.lpa ? $t('booking.detail.copied') : $t('booking.detail.copy') }}</button></p>
+                <p v-if="it.artefacts.lpa">{{ $t('booking.detail.lpa') }}: <span class="font-mono font-bold">{{ it.artefacts.lpa }}</span> <button type="button" class="tap-inline ml-1 rounded border border-line px-1.5 py-0.5 text-xs" @click="copyText(it.artefacts.lpa)">{{ copied === it.artefacts.lpa ? $t('booking.detail.copied') : $t('booking.detail.copy') }}</button></p>
                 <p v-if="it.artefacts.qr">{{ $t('booking.detail.qrInfo') }}: <span class="font-mono break-all">{{ it.artefacts.qr }}</span></p>
                 <p v-for="(c, ci) in it.artefacts.codes" :key="ci">{{ $t('booking.detail.credNo') }}: <span class="font-mono font-bold">{{ c }}</span></p>
                 <p v-for="(u, ui) in httpsOnly(it.artefacts.pdfUrls)" :key="ui"><a :href="u" target="_blank" rel="noopener" class="font-semibold text-primary underline">{{ $t('booking.detail.pdfOpen') }}</a></p>
